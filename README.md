@@ -37,10 +37,10 @@
 |[luci-app-taskplan](https://github.com/sirpdboy/luci-app-taskplan)|main|sirpdboy|定时任务|multi|20260312|
 |[luci-app-eqosplus](https://github.com/sirpdboy/luci-app-eqosplus)|main|sirpdboy|定时限速|single|20260310|
 |[luci-app-parentcontrol](https://github.com/sirpdboy/luci-app-parentcontrol)|main|sirpdboy|家长控制|single|20260304|
-|[luci-app-ddns-go](https://github.com/sirpdboy/luci-app-ddns-go)|main|sirpdboy|ddns|multi|20260623|
+|[luci-app-ddns-go](https://github.com/sirpdboy/luci-app-ddns-go)|main|sirpdboy|ddns|multi|20261227|
 |[luci-app-adguardhome](https://github.com/rufengsuixing/luci-app-adguardhome)|master|rufengsuixing|adguardhome|single|20200113|
 |[luci-app-smartdns](https://github.com/pymumu/luci-app-smartdns)|master|pymumu|smartdns luci 界面|single|20261217|
-|[smartdns](https://github.com/pymumu/openwrt-smartdns)|master|pymumu|smartdns|single|20261213|
+|[smartdns](https://github.com/pymumu/openwrt-smartdns)|master|pymumu|smartdns|single|20261226|
 |[luci-app-mosdns](https://github.com/sbwml/luci-app-mosdns)|v5|sbwml|mosdns|multi|20261115|
 |[v2ray-geodata](https://github.com/sbwml/v2ray-geodata)|master|sbwml|mosdns 依赖|single|20250125|
 |[luci-app-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall)|main|Openwrt-Passwall|passwall|multi|20261226|
