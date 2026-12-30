@@ -1,0 +1,11 @@
+#!/bin/sh
+# file modes may be lost when the package source is fetched as a snapshot
+chmod +x /etc/init.d/nestingdns /usr/libexec/nestingdns-update /usr/libexec/nestingdns-trace /usr/libexec/nestingdns-takeover 2>/dev/null
+# cron: daily rule update, schedule from UCI (default 04:00)
+schedule=$(uci -q get nestingdns.main.schedule || echo '0 4 * * *')
+grep -q nestingdns-update /etc/crontabs/root 2>/dev/null || \
+	echo "$schedule /usr/libexec/nestingdns-update" >> /etc/crontabs/root
+# rpcd caches ACLs at startup; reload so the new acl.d file takes effect.
+# Background: a synchronous rpcd restart hangs apk post-upgrade on device.
+( sleep 2; /etc/init.d/rpcd restart ) >/dev/null 2>&1 &
+exit 0
