@@ -82,7 +82,7 @@ jobs:
           cd "$SDK_DIR"
           # SDK 默认不含官方 feeds，写入完整 feeds.conf：
           # 本仓库放最前：feeds install 对同名包先到先得（行序），
-          # 保证 golang/smartdns/mosdns 等用本 feed 版本；
+          # 保证 golang/adguardhome/mosdns/smartdns 等用本 feed 版本；
           # ImmortalWrt packages/luci + 官方 routing/telephony（对应版本分支）随后。
           # feed 名只能用 [A-Za-z0-9_]，zz_ 前缀在构建扫描阶段也排官方之后。
           cat > feeds.conf <<EOF
@@ -96,7 +96,7 @@ jobs:
           ./scripts/feeds install -a
           make defconfig
           # 门禁编译：tcping（轻量 C 包）+ mosdns（Go 包，依赖官方 packages feed 的 golang）。
-          # 不用 luci-app-smartdns：其依赖链（luci-base 全家桶 + 官方 smartdns）在 SDK 精简环境下误报率高
+          # 不用 luci-app-nestingdns：其依赖链（luci-base 全家桶 + adguardhome/smartdns）在 SDK 精简环境下误报率高
           make -j"$(nproc)" package/tcping/compile
           make -j"$(nproc)" package/mosdns/compile
           # 再编 xray-core：验证 25.12 的 golang1.27 补丁真实可用（光替换字符串不够）
