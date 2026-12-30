@@ -144,7 +144,7 @@ def CreatReadme(fileName, packageList):
         f.write("### Feed 使用注意事项\n")
         f.write("\n")
         f.write("1. 必须使用与分支对应的 ImmortalWrt 版本编译（本分支对应 23.05）。\n")
-        f.write("2. 本 feed 部分包与 ImmortalWrt 的 packages/luci feed 同名（如 golang、smartdns、mosdns、xray-core、luci-theme-argon、luci-app-smartdns 等），`feeds install` 对同名包按 `feeds.conf` 行序先到先得，本行必须放在官方 feeds **之前**才能让本 feed 版本生效；feed 名只能使用 `[A-Za-z0-9_]`（勿加连字符），`zz_` 前缀可保证多 feed 并存时构建扫描也排在官方之后。\n")
+        f.write("2. 本 feed 部分包与 ImmortalWrt 的 packages/luci feed 同名（如 golang、adguardhome、mosdns、smartdns、xray-core、luci-theme-argon 等），`feeds install` 对同名包按 `feeds.conf` 行序先到先得，本行必须放在官方 feeds **之前**才能让本 feed 版本生效；feed 名只能使用 `[A-Za-z0-9_]`（勿加连字符），`zz_` 前缀可保证多 feed 并存时构建扫描也排在官方之后。\n")
         f.write("3. ImmortalWrt 的 packages / luci / routing feed 必须保留，`luci-*` 等包依赖 `luci-base`。\n")
         f.write("4. 本地调试可用 `src-link` 直连本仓库：`src-link zz_openwrtpackages /本地路径/OpenWrt-Packages`。\n")
         f.write("\n")
@@ -178,6 +178,13 @@ def Entry():
     _compat_root = os.path.join(pwd, 'luci-theme-argon', 'compat')
     if os.path.isdir(_compat_root) and not os.listdir(_compat_root):
         os.rmdir(_compat_root)
+
+    # 已下架包清理：README 清单已移除的包，同步逻辑不会删旧目录，
+    # 这里无条件删除，避免残留在 feed 里被 feeds install 选中。
+    # smartdns/mosdns 不在此列：由 luci-app-nestingdns（multi）同步覆盖。
+    for _gone in ('luci-app-adguardhome', 'luci-app-smartdns',
+                  'luci-app-mosdns', 'v2ray-geodata'):
+        shutil.rmtree(os.path.join(pwd, _gone), ignore_errors=True)
 
     CreatReadme(pwd + '/README.md', packageList)
     
