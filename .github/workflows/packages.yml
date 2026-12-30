@@ -57,14 +57,21 @@ jobs:
           VER="${BRANCH#openwrt-}"
           # ImmortalWrt 官方下载站（SDK 命名 immortalwrt-sdk-*）
           BASE="https://dl.wrt.moe/releases"
-          # 定位该版本系列最新 release（如 25.12.2）
-          SERIES="$(curl -fsSL "$BASE/" | grep -oE "href=\"${VER//./\\.}\\.[0-9]+/\"" | sed 's/href="//;s/"//;s|/$||' | sort -V | tail -1)"
-          [ -n "$SERIES" ] || { echo "!! 未找到 $VER 系列 release"; exit 1; }
+          # 定位该版本系列的 release 列表（新到旧）：最新版 x86/64 SDK 可能还没发布
+          # （如 25.12.3 目录已出、SDK 404），先回退对应 SNAPSHOT、再回退上一版验证，
+          # 不要直接跳过（跳过会让整轮包未经 SDK 验证就提交）；全都没有才跳过，
+          # 不要用 exit 1 堵住同步（见 #2220：24.10.7 x86 404 导致整轮白跑）
+          SERIES_LIST="$(curl -fsSL "$BASE/" | grep -oE "href=\"${VER//./\\.}\\.[0-9]+/\"" | sed 's/href="//;s/"//;s|/$||' | sort -Vr)"
+          [ -n "$SERIES_LIST" ] || { echo "!! 未找到 $VER 系列 release"; exit 1; }
+          SERIES=""; SDK_FILE=""
+          CANDIDATES="$(echo "$SERIES_LIST" | head -1) $VER-SNAPSHOT $(echo "$SERIES_LIST" | tail -n +2)"
+          for S in $CANDIDATES; do
+            SDK_FILE="$(curl -fsSL "$BASE/$S/targets/x86/64/" 2>/dev/null | grep -oE 'href="immortalwrt-sdk-[^"]+\.tar\.(xz|zst)"' | sed 's/href="//;s/"//' | sort -V | tail -1)"
+            if [ -n "$SDK_FILE" ]; then SERIES="$S"; break; fi
+            echo "!! $S 的 x86/64 SDK 尚未发布，尝试下一个候选"
+          done
+          if [ -z "$SDK_FILE" ]; then echo "!! $VER 系列均无 x86/64 SDK，跳过验证"; exit 0; fi
           echo "SDK series: $SERIES"
-          SDK_FILE="$(curl -fsSL "$BASE/$SERIES/targets/x86/64/" | grep -oE 'href="immortalwrt-sdk-[^"]+\.tar\.(xz|zst)"' | sed 's/href="//;s/"//' | sort -V | tail -1)"
-          # SDK 还没发布（如新版本刚出、x86 目标未传完）不是 feed 的问题：跳过验证、照常提交，
-          # 下轮定时任务再验证；不要用 exit 1 堵住同步（见 #2220：24.10.7 x86 404 导致整轮白跑）
-          if [ -z "$SDK_FILE" ]; then echo "!! $SERIES 的 x86/64 SDK 尚未发布，跳过验证"; exit 0; fi
           echo "SDK file: $SDK_FILE"
           curl -fsSL --retry 3 -o "$SDK_FILE" "$BASE/$SERIES/targets/x86/64/$SDK_FILE"
           # 解压到工作区外（$RUNNER_TEMP）：src-link 指向 $GITHUB_WORKSPACE，
