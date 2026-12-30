@@ -21,7 +21,7 @@
 ### Feed 使用注意事项
 
 1. 必须使用与分支对应的 ImmortalWrt 版本编译（本分支对应 24.10）。
-2. 本 feed 部分包与 ImmortalWrt 的 packages/luci feed 同名（如 golang、smartdns、mosdns、xray-core、luci-theme-argon、luci-app-smartdns 等），`feeds install` 对同名包按 `feeds.conf` 行序先到先得，本行必须放在官方 feeds **之前**才能让本 feed 版本生效；feed 名只能使用 `[A-Za-z0-9_]`（勿加连字符），`zz_` 前缀可保证多 feed 并存时构建扫描也排在官方之后。
+2. 本 feed 部分包与 ImmortalWrt 的 packages/luci feed 同名（如 golang、adguardhome、mosdns、smartdns、xray-core、luci-theme-argon 等），`feeds install` 对同名包按 `feeds.conf` 行序先到先得，本行必须放在官方 feeds **之前**才能让本 feed 版本生效；feed 名只能使用 `[A-Za-z0-9_]`（勿加连字符），`zz_` 前缀可保证多 feed 并存时构建扫描也排在官方之后。
 3. ImmortalWrt 的 packages / luci / routing feed 必须保留，`luci-*` 等包依赖 `luci-base`。
 4. 本地调试可用 `src-link` 直连本仓库：`src-link zz_openwrtpackages /本地路径/OpenWrt-Packages`。
 
@@ -39,11 +39,7 @@
 |[luci-app-eqosplus](https://github.com/sirpdboy/luci-app-eqosplus)|main|sirpdboy|定时限速|single|20260310|
 |[luci-app-parentcontrol](https://github.com/sirpdboy/luci-app-parentcontrol)|main|sirpdboy|家长控制|single|20260304|
 |[luci-app-ddns-go](https://github.com/sirpdboy/luci-app-ddns-go)|main|sirpdboy|ddns|multi|20261227|
-|[luci-app-adguardhome](https://github.com/rufengsuixing/luci-app-adguardhome)|master|rufengsuixing|adguardhome|single|20200113|
-|[luci-app-smartdns](https://github.com/pymumu/luci-app-smartdns)|master|pymumu|smartdns luci 界面|single|20261229|
-|[smartdns](https://github.com/pymumu/openwrt-smartdns)|master|pymumu|smartdns|single|20261226|
-|[luci-app-mosdns](https://github.com/sbwml/luci-app-mosdns)|v5|sbwml|mosdns|multi|20261115|
-|[v2ray-geodata](https://github.com/sbwml/v2ray-geodata)|master|sbwml|mosdns 依赖|single|20250125|
+|[luci-app-nestingdns](https://github.com/217heidai/NestingDNS)|luci|217heidai|NestingDNS 三层 DNS（adguardhome+mosdns+smartdns）|multi|20261230|
 |[luci-app-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall)|main|Openwrt-Passwall|passwall|multi|20261230|
 |[luci-app-passwall2](https://github.com/Openwrt-Passwall/openwrt-passwall2)|main|Openwrt-Passwall|passwall2|multi|20261230|
 |[passwall-packages](https://github.com/Openwrt-Passwall/openwrt-passwall-packages)|main|Openwrt-Passwall|passwall、passwall2 依赖|multi|20261229|
