@@ -1,0 +1,33 @@
+{
+	"luci-app-nestingdns": {
+		"description": "Grant access to NestingDNS",
+		"read": {
+			"uci": [ "nestingdns" ],
+			"file": {
+				"/etc/nestingdns/site/direct_custom.txt": [ "read" ],
+				"/etc/nestingdns/site/proxy_custom.txt": [ "read" ],
+				"/etc/nestingdns/site/hosts.txt": [ "read" ],
+				"/var/log/nestingdns/mosdns.log": [ "read" ],
+				"/var/log/nestingdns/smartdns.log": [ "read" ],
+				"/tmp/log/nestingdns/mosdns.log": [ "read" ],
+				"/tmp/log/nestingdns/smartdns.log": [ "read" ],
+				"/var/log/nestingdns/adguardhome.log": [ "read" ],
+				"/tmp/log/nestingdns/adguardhome.log": [ "read" ]
+			},
+			"ubus": { "service": [ "list" ], "file": [ "read" ] }
+		},
+		"write": {
+			"uci": [ "nestingdns" ],
+			"file": {
+				"/etc/nestingdns/site/direct_custom.txt": [ "write" ],
+				"/etc/nestingdns/site/proxy_custom.txt": [ "write" ],
+				"/etc/nestingdns/site/hosts.txt": [ "write" ],
+				"/usr/libexec/nestingdns-update": [ "exec" ],
+				"/usr/libexec/nestingdns-trace": [ "exec" ],
+				"/sbin/logread": [ "exec" ],
+				"/etc/init.d/nestingdns": [ "exec" ]
+			},
+			"ubus": { "file": [ "write", "exec" ] }
+		}
+	}
+}
