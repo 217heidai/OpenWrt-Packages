@@ -40,7 +40,7 @@
 |[luci-app-ddns-go](https://github.com/sirpdboy/luci-app-ddns-go)|main|sirpdboy|ddns|multi|20261227|
 |[luci-app-nestingdns](https://github.com/217heidai/NestingDNS)|luci|217heidai|NestingDNS 三层 DNS（adguardhome+mosdns+smartdns）|multi|20261230|
 |[luci-app-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall)|main|Openwrt-Passwall|passwall|multi|20261231|
-|[luci-app-passwall2](https://github.com/Openwrt-Passwall/openwrt-passwall2)|main|Openwrt-Passwall|passwall2|multi|20261231|
+|[luci-app-passwall2](https://github.com/Openwrt-Passwall/openwrt-passwall2)|main|Openwrt-Passwall|passwall2|multi|20270101|
 |[passwall-packages](https://github.com/Openwrt-Passwall/openwrt-passwall-packages)|main|Openwrt-Passwall|passwall、passwall2 依赖|multi|20261231|
 |[luci-app-gecoosac](https://github.com/laipeng668/luci-app-gecoosac)|main|laipeng668|集客 AC|multi|20260913|
 |[luci-app-lucky](https://github.com/gdy666/luci-app-lucky)|main|gdy666|lucky 插件|multi|20261213|
